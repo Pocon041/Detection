@@ -1,0 +1,22 @@
+{
+  "protocol": "frozen p4, all compatible GenImage-Tiny fake vs frozen 48-real reference",
+  "real_reference_count": 48,
+  "fake_success_count": 15000,
+  "biggan_incompatible_count": 2500,
+  "macro_auroc": 0.8498708333333332,
+  "pooled_auroc": 0.8498708333333332,
+  "per_generator_auroc": {
+    "adm": 0.9011999999999999,
+    "glide": 0.9821666666666667,
+    "midjourney": 0.880375,
+    "sdv5": 0.7627583333333333,
+    "vqdm": 0.8453333333333334,
+    "wukong": 0.7273916666666667,
+    "biggan": null
+  },
+  "train_auroc": 0.8498385416666666,
+  "val_auroc": 0.8500000000000001,
+  "frozen_threshold": 3.069492238861661,
+  "fake_tpr_at_frozen_threshold": 0.015866666666666668
+}
+

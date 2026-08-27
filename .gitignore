@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments and IDE
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+*.code-workspace
+
+# Datasets and local paths
+data/
+datasets/
+Genimage-Tiny/
+Chameleon/
+*.csv
+!examples/*.csv
+
+# Runtime outputs and resumable caches
+outputs/
+scores.jsonl
+errors.csv
+manifest.csv
+*.log
+
+# Generated artifacts
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.pt
+*.pth
+
+# The two intentionally versioned model artifacts
+!weights/p4_adapted_state.pt
+!weights/srec_openimages.pth
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
