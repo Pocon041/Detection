@@ -1,0 +1,49 @@
+{
+  "status": "DEVELOPMENT_ONLY",
+  "method": "Minimax Neural Barker Frame",
+  "fit_fake_count": 0,
+  "trainable_parameter_count": 37076,
+  "real_roles": {
+    "network_fit": 32,
+    "branch_tail": 32,
+    "calibration": 64,
+    "heldout": 32
+  },
+  "training_audit": {
+    "weakest_eigenvalue_before": 0.01157575736508018,
+    "weakest_eigenvalue_after": 0.0786490925187079,
+    "stationarity_error_after": 1.249000902703301e-16
+  },
+  "heldout_real": {
+    "fpr": 0.09375,
+    "maximum_stationarity_error": 2.7755575615628914e-16
+  },
+  "diagnostic": {
+    "count": 56,
+    "real_count": 28,
+    "fake_count": 28,
+    "p7_group_fisher": {
+      "auroc": 0.9151785714285715,
+      "ap": 0.9225180479044994
+    },
+    "neural_u_statistic": {
+      "auroc": 0.8647959183673469,
+      "ap": 0.90756816009694
+    },
+    "analytic_p6": {
+      "auroc": 0.8724489795918368,
+      "ap": 0.8765380559901884
+    },
+    "paired_bootstrap_p7_minus_p6": {
+      "repetitions": 5000,
+      "median": 0.04272959183673464,
+      "ci95": [-0.0025510204081633514, 0.09056122448979587],
+      "positive_fraction": 0.9664
+    }
+  },
+  "limitations": [
+    "The 56-image cohort was repeatedly used for development.",
+    "Every fake file was PNG and every real file was JPEG.",
+    "A matched untouched confirmation cohort is required."
+  ]
+}
