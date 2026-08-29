@@ -1,0 +1,141 @@
+{
+  "status": "COMPLETE_FINE_SCALE_DEVELOPMENT",
+  "method": "Fine-Scale Feasible-Fibre Characteristic Stein",
+  "score_column": "T_SCALE2_FIBRE_KSD_U",
+  "selected_internal_scale": 2,
+  "prediction_transition": "128-to-256",
+  "selection_disclosure": "Scale 2 was selected after inspecting the expanded fake evaluation; this cohort is development evidence, not untouched confirmation.",
+  "fit_fake_count": 0,
+  "threshold_fake_count": 0,
+  "real_gate": {
+    "status": "REAL_GATE_PASSED",
+    "threshold": 1.9971436267088718e-07,
+    "calibration_source_thresholds": {
+      "coco_train": 7.881259366195888e-08,
+      "div2k_train_hr": 1.9971436267088718e-07,
+      "flickr2k_hr": 1.4345699585380878e-07,
+      "imagenet": 1.72951251966675e-07
+    },
+    "heldout_fpr": 0.03125,
+    "heldout_source_fpr": {
+      "coco_train": 0.0125,
+      "div2k_train_hr": 0.0625,
+      "flickr2k_hr": 0.0375,
+      "imagenet": 0.0125
+    },
+    "fit_source_medians": {
+      "coco_train": 2.2594070503919557e-08,
+      "div2k_train_hr": 4.2291812154456754e-08,
+      "flickr2k_hr": 3.681915096833338e-08,
+      "imagenet": 2.223836712712803e-08
+    },
+    "fit_source_spread_mad": 0.5549762653400756,
+    "gates": {
+      "finite_scores": true,
+      "heldout_fpr_at_most_0_10": true,
+      "each_source_fpr_at_most_0_20": true,
+      "fit_source_spread_at_most_2_mad": true
+    }
+  },
+  "test_count": 7000,
+  "test_real_count": 3500,
+  "test_fake_count": 3500,
+  "pooled": {
+    "count": 7000,
+    "real_count": 3500,
+    "fake_count": 3500,
+    "auroc": 0.8216737959183674,
+    "ap": 0.8015468160127399,
+    "balanced_accuracy": 0.5842857142857143,
+    "real_fpr": 0.022,
+    "fake_tpr": 0.19057142857142856
+  },
+  "per_generator": {
+    "adm": {
+      "count": 1000,
+      "real_count": 500,
+      "fake_count": 500,
+      "auroc": 0.6855120000000001,
+      "ap": 0.7044548789898084,
+      "balanced_accuracy": 0.542,
+      "real_fpr": 0.018,
+      "fake_tpr": 0.102
+    },
+    "biggan": {
+      "count": 1000,
+      "real_count": 500,
+      "fake_count": 500,
+      "auroc": 0.939432,
+      "ap": 0.9306115414067363,
+      "balanced_accuracy": 0.716,
+      "real_fpr": 0.018,
+      "fake_tpr": 0.45
+    },
+    "glide": {
+      "count": 1000,
+      "real_count": 500,
+      "fake_count": 500,
+      "auroc": 0.9182039999999999,
+      "ap": 0.8930299403996875,
+      "balanced_accuracy": 0.669,
+      "real_fpr": 0.026,
+      "fake_tpr": 0.364
+    },
+    "midjourney": {
+      "count": 1000,
+      "real_count": 500,
+      "fake_count": 500,
+      "auroc": 0.8047920000000001,
+      "ap": 0.7613098762088324,
+      "balanced_accuracy": 0.545,
+      "real_fpr": 0.018,
+      "fake_tpr": 0.108
+    },
+    "sdv5": {
+      "count": 1000,
+      "real_count": 500,
+      "fake_count": 500,
+      "auroc": 0.818152,
+      "ap": 0.7493558065830077,
+      "balanced_accuracy": 0.522,
+      "real_fpr": 0.02,
+      "fake_tpr": 0.064
+    },
+    "vqdm": {
+      "count": 1000,
+      "real_count": 500,
+      "fake_count": 500,
+      "auroc": 0.815332,
+      "ap": 0.7726360896996487,
+      "balanced_accuracy": 0.572,
+      "real_fpr": 0.026,
+      "fake_tpr": 0.17
+    },
+    "wukong": {
+      "count": 1000,
+      "real_count": 500,
+      "fake_count": 500,
+      "auroc": 0.777472,
+      "ap": 0.7183506071977821,
+      "balanced_accuracy": 0.524,
+      "real_fpr": 0.028,
+      "fake_tpr": 0.076
+    }
+  },
+  "macro_auroc": 0.8226994285714285,
+  "minimum_generator_auroc": 0.6855120000000001,
+  "bootstrap": {
+    "repetitions": 1000,
+    "stratification": "generator-and-label",
+    "seed": 20260828,
+    "auroc_median": 0.8215992244897958,
+    "auroc_95_ci": [
+      0.8122318551020409,
+      0.8315530346938776
+    ]
+  },
+  "format_label_counts": {
+    "fake/PNG": 3500,
+    "real/JPEG": 3500
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "method": "Fine-Scale Feasible-Fibre Characteristic Stein",
+  "short_name": "FS-FCS",
+  "artifact_format": "fs-fcs-frozen-v1",
+  "selected_internal_scale": 2,
+  "prediction_transition": "128-to-256",
+  "input_protocol": "EXIF transpose, RGB, shortest-side Lanczos resize, center crop 256",
+  "score": "sum of debiased U-statistics over three sequential phases and RGB channels",
+  "landmark_config": {
+    "landmarks_per_channel": 64,
+    "landmark_positions_per_image": 1,
+    "symbol_chunk": 32,
+    "position_chunk": 256,
+    "nystrom_ridge_fraction": 0.0001,
+    "fit_fake_count": 0,
+    "real_sources": {
+      "coco_train": 16,
+      "div2k_train_hr": 16,
+      "flickr2k_hr": 16,
+      "imagenet": 16
+    }
+  },
+  "real_calibration": {
+    "threshold": 1.9971436267088718e-07,
+    "threshold_fake_count": 0,
+    "quantile": 0.95,
+    "source_balanced_rule": "maximum of per-source higher empirical quantiles",
+    "calibration_source_thresholds": {
+      "coco_train": 7.881259366195888e-08,
+      "div2k_train_hr": 1.9971436267088718e-07,
+      "flickr2k_hr": 1.4345699585380878e-07,
+      "imagenet": 1.72951251966675e-07
+    },
+    "heldout_fpr": 0.03125,
+    "heldout_source_fpr": {
+      "coco_train": 0.0125,
+      "div2k_train_hr": 0.0625,
+      "flickr2k_hr": 0.0375,
+      "imagenet": 0.0125
+    },
+    "fit_source_spread_mad": 0.5549762653400756,
+    "status": "REAL_GATE_PASSED"
+  },
+  "artifacts": {
+    "landmarks": "artifacts/fine_scale_landmarks.pt",
+    "landmarks_sha256": "d883050fde36ad42886d295d624b09910ee35eba208cac93166696d4ee74b20a",
+    "srec_base_weights": "weights/srec_openimages.pth",
+    "srec_real_adapted_weights": "weights/p4_adapted_state.pt"
+  },
+  "selection_disclosure": "Scale 2 was selected after inspecting the expanded fake evaluation. The bundled 7000-image cohort is development evidence, not untouched confirmation."
+}

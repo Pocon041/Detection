@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+runs/
+outputs/
+
+# The frozen, tensor-only release artifact is intentionally versioned.
+!artifacts/fine_scale_landmarks.pt

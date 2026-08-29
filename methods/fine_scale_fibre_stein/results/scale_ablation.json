@@ -1,0 +1,41 @@
+{
+  "status": "DEVELOPMENT_ABLATION",
+  "test_count": 7000,
+  "real_count": 3500,
+  "fake_count": 3500,
+  "per_generator_per_class": 500,
+  "scores": {
+    "fine_scale_128_to_256": {
+      "pooled_auroc": 0.8216737959183674,
+      "macro_auroc": 0.8226994285714285,
+      "pooled_ap": 0.8015468160127399,
+      "minimum_generator_auroc": 0.6855120000000001
+    },
+    "middle_scale_64_to_128": {
+      "pooled_auroc": 0.727004,
+      "macro_auroc": 0.7272274285714285,
+      "pooled_ap": 0.683695545625261
+    },
+    "coarse_scale_32_to_64": {
+      "pooled_auroc": 0.6771824489795918,
+      "macro_auroc": 0.6767194285714285,
+      "pooled_ap": 0.6787914508836692
+    },
+    "uncalibrated_multiscale_direct_sum": {
+      "pooled_auroc": 0.7611168979591837,
+      "macro_auroc": 0.7615114285714285,
+      "pooled_ap": 0.7347836938532023
+    }
+  },
+  "fine_minus_direct_sum": {
+    "pooled_auroc_difference": 0.0605568979591837,
+    "stratified_bootstrap_95_ci": [
+      0.05317092040816311,
+      0.06818654897959188
+    ],
+    "stratification": "generator-and-label",
+    "bootstrap_repetitions": 1000,
+    "seed": 20260828
+  },
+  "selection_disclosure": "This ablation selected the fine-scale readout. It is development evidence and must not be presented as an untouched confirmation."
+}

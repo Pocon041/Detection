@@ -1,0 +1,462 @@
+{
+  "protocol": "fine-scale-feasible-fibre-complete-visualization-v1",
+  "method": "Fine-Scale Feasible-Fibre Characteristic Stein",
+  "device": "cuda",
+  "probability_checkpoint": "../../../weights/p4_adapted_state.pt",
+  "landmarks": "../artifacts/fine_scale_landmarks.pt",
+  "fine_scale_threshold": 1.9971436267088718e-07,
+  "shared_map_bounds": {
+    "width": [
+      7.333333492279053,
+      256.0
+    ],
+    "invalid_mass": [
+      0.0,
+      0.006040678825229406
+    ],
+    "surprisal": [
+      0.13834955930709839,
+      4.154284992218018
+    ],
+    "raw_witness_energy": [
+      0.0005063222261378541,
+      0.012681562844663858
+    ],
+    "u_contribution": [
+      -4.417213331902956e-11,
+      4.417213331902956e-11
+    ]
+  },
+  "samples": {
+    "fake": {
+      "source_path": "Genimage-Tiny/imagenet_ai_0508_adm/train/ai/992_adm_24.PNG",
+      "score": 2.5021508879998503e-08,
+      "threshold": 1.9971436267088718e-07,
+      "margin": -1.7469285379088868e-07,
+      "is_anomalous": false,
+      "stage_u_statistics": [
+        1.70690822091742e-08,
+        3.3575808031245513e-09,
+        4.5948458676997515e-09
+      ],
+      "normalization_error": 1.3322676295501878e-15,
+      "stationarity_error": 1.3145951341386741e-18,
+      "invalid_mass_mean": 5.5859731860357595e-06,
+      "invalid_mass_maximum": 0.42392216031327645,
+      "feasible_width_mean": 124.77824571397569,
+      "feasible_width_minimum": 3,
+      "files": [
+        {
+          "step": 0,
+          "file": "00_original_rgb.png",
+          "description": "原始文件转换为 RGB"
+        },
+        {
+          "step": 1,
+          "file": "01_exif_rgb.png",
+          "description": "EXIF 方向修正后的 RGB"
+        },
+        {
+          "step": 2,
+          "file": "02_lanczos_resized.png",
+          "description": "短边 Lanczos 缩放"
+        },
+        {
+          "step": 3,
+          "file": "03_canonical_256.png",
+          "description": "256×256 中心裁剪"
+        },
+        {
+          "step": 4,
+          "file": "04_pyramid_256.png",
+          "description": "SReC 256 输入层"
+        },
+        {
+          "step": 5,
+          "file": "05_condition_128.png",
+          "description": "最细尺度的 128×128 条件层，最近邻放大显示"
+        },
+        {
+          "step": 6,
+          "file": "06_phase0_top_left.png",
+          "description": "2×2 phase 0 观察值"
+        },
+        {
+          "step": 7,
+          "file": "07_phase1_top_right.png",
+          "description": "2×2 phase 1 观察值"
+        },
+        {
+          "step": 8,
+          "file": "08_phase2_bottom_left.png",
+          "description": "2×2 phase 2 观察值"
+        },
+        {
+          "step": 9,
+          "file": "09_phase3_bottom_right.png",
+          "description": "由块总和守恒确定的第四 phase"
+        },
+        {
+          "step": 10,
+          "file": "10_stage0_feasible_lower.png",
+          "description": "阶段 0 RGB 可行下界"
+        },
+        {
+          "step": 11,
+          "file": "11_stage0_feasible_upper.png",
+          "description": "阶段 0 RGB 可行上界"
+        },
+        {
+          "step": 12,
+          "file": "12_stage0_width.png",
+          "description": "阶段 0 RGB 平均可行宽度"
+        },
+        {
+          "step": 13,
+          "file": "13_stage0_invalid_mass.png",
+          "description": "阶段 0 RGB 平均 fibre 外概率质量"
+        },
+        {
+          "step": 14,
+          "file": "14_stage0_surprisal.png",
+          "description": "阶段 0 RGB 平均可行条件惊讶"
+        },
+        {
+          "step": 15,
+          "file": "15_stage0_raw_witness_energy.png",
+          "description": "阶段 0 白化前 Stein witness 能量"
+        },
+        {
+          "step": 16,
+          "file": "16_stage0_u_contribution.png",
+          "description": "阶段 0 白化后局部 U 贡献"
+        },
+        {
+          "step": 17,
+          "file": "17_stage1_feasible_lower.png",
+          "description": "阶段 1 RGB 可行下界"
+        },
+        {
+          "step": 18,
+          "file": "18_stage1_feasible_upper.png",
+          "description": "阶段 1 RGB 可行上界"
+        },
+        {
+          "step": 19,
+          "file": "19_stage1_width.png",
+          "description": "阶段 1 RGB 平均可行宽度"
+        },
+        {
+          "step": 20,
+          "file": "20_stage1_invalid_mass.png",
+          "description": "阶段 1 RGB 平均 fibre 外概率质量"
+        },
+        {
+          "step": 21,
+          "file": "21_stage1_surprisal.png",
+          "description": "阶段 1 RGB 平均可行条件惊讶"
+        },
+        {
+          "step": 22,
+          "file": "22_stage1_raw_witness_energy.png",
+          "description": "阶段 1 白化前 Stein witness 能量"
+        },
+        {
+          "step": 23,
+          "file": "23_stage1_u_contribution.png",
+          "description": "阶段 1 白化后局部 U 贡献"
+        },
+        {
+          "step": 24,
+          "file": "24_stage2_feasible_lower.png",
+          "description": "阶段 2 RGB 可行下界"
+        },
+        {
+          "step": 25,
+          "file": "25_stage2_feasible_upper.png",
+          "description": "阶段 2 RGB 可行上界"
+        },
+        {
+          "step": 26,
+          "file": "26_stage2_width.png",
+          "description": "阶段 2 RGB 平均可行宽度"
+        },
+        {
+          "step": 27,
+          "file": "27_stage2_invalid_mass.png",
+          "description": "阶段 2 RGB 平均 fibre 外概率质量"
+        },
+        {
+          "step": 28,
+          "file": "28_stage2_surprisal.png",
+          "description": "阶段 2 RGB 平均可行条件惊讶"
+        },
+        {
+          "step": 29,
+          "file": "29_stage2_raw_witness_energy.png",
+          "description": "阶段 2 白化前 Stein witness 能量"
+        },
+        {
+          "step": 30,
+          "file": "30_stage2_u_contribution.png",
+          "description": "阶段 2 白化后局部 U 贡献"
+        },
+        {
+          "step": 31,
+          "file": "31_aligned_u_contribution.png",
+          "description": "三个预测 phase 对齐到 256 网格后的局部 U 贡献"
+        },
+        {
+          "step": 32,
+          "file": "32_stage0_u.png",
+          "description": "stage0_u"
+        },
+        {
+          "step": 33,
+          "file": "33_stage1_u.png",
+          "description": "stage1_u"
+        },
+        {
+          "step": 34,
+          "file": "34_stage2_u.png",
+          "description": "stage2_u"
+        },
+        {
+          "step": 35,
+          "file": "35_fine_scale_score.png",
+          "description": "fine_scale_score"
+        },
+        {
+          "step": 36,
+          "file": "36_fine_scale_threshold.png",
+          "description": "fine_scale_threshold"
+        },
+        {
+          "step": 37,
+          "file": "37_threshold_margin.png",
+          "description": "threshold_margin"
+        },
+        {
+          "step": 38,
+          "file": "38_decision.png",
+          "description": "Fine-Scale 真实阈值判断"
+        }
+      ]
+    },
+    "real": {
+      "source_path": "Genimage-Tiny/imagenet_ai_0508_adm/train/nature/n12998815_2743.JPEG",
+      "score": 1.9755445800216027e-08,
+      "threshold": 1.9971436267088718e-07,
+      "margin": -1.7995891687067117e-07,
+      "is_anomalous": false,
+      "stage_u_statistics": [
+        1.915925140559821e-09,
+        6.8944768833320735e-09,
+        1.0945043776324131e-08
+      ],
+      "normalization_error": 1.3322676295501878e-15,
+      "stationarity_error": 8.131516293641283e-19,
+      "invalid_mass_mean": 0.000923364684919727,
+      "invalid_mass_maximum": 0.9900276852641304,
+      "feasible_width_mean": 127.53356255425346,
+      "feasible_width_minimum": 1,
+      "files": [
+        {
+          "step": 0,
+          "file": "00_original_rgb.png",
+          "description": "原始文件转换为 RGB"
+        },
+        {
+          "step": 1,
+          "file": "01_exif_rgb.png",
+          "description": "EXIF 方向修正后的 RGB"
+        },
+        {
+          "step": 2,
+          "file": "02_lanczos_resized.png",
+          "description": "短边 Lanczos 缩放"
+        },
+        {
+          "step": 3,
+          "file": "03_canonical_256.png",
+          "description": "256×256 中心裁剪"
+        },
+        {
+          "step": 4,
+          "file": "04_pyramid_256.png",
+          "description": "SReC 256 输入层"
+        },
+        {
+          "step": 5,
+          "file": "05_condition_128.png",
+          "description": "最细尺度的 128×128 条件层，最近邻放大显示"
+        },
+        {
+          "step": 6,
+          "file": "06_phase0_top_left.png",
+          "description": "2×2 phase 0 观察值"
+        },
+        {
+          "step": 7,
+          "file": "07_phase1_top_right.png",
+          "description": "2×2 phase 1 观察值"
+        },
+        {
+          "step": 8,
+          "file": "08_phase2_bottom_left.png",
+          "description": "2×2 phase 2 观察值"
+        },
+        {
+          "step": 9,
+          "file": "09_phase3_bottom_right.png",
+          "description": "由块总和守恒确定的第四 phase"
+        },
+        {
+          "step": 10,
+          "file": "10_stage0_feasible_lower.png",
+          "description": "阶段 0 RGB 可行下界"
+        },
+        {
+          "step": 11,
+          "file": "11_stage0_feasible_upper.png",
+          "description": "阶段 0 RGB 可行上界"
+        },
+        {
+          "step": 12,
+          "file": "12_stage0_width.png",
+          "description": "阶段 0 RGB 平均可行宽度"
+        },
+        {
+          "step": 13,
+          "file": "13_stage0_invalid_mass.png",
+          "description": "阶段 0 RGB 平均 fibre 外概率质量"
+        },
+        {
+          "step": 14,
+          "file": "14_stage0_surprisal.png",
+          "description": "阶段 0 RGB 平均可行条件惊讶"
+        },
+        {
+          "step": 15,
+          "file": "15_stage0_raw_witness_energy.png",
+          "description": "阶段 0 白化前 Stein witness 能量"
+        },
+        {
+          "step": 16,
+          "file": "16_stage0_u_contribution.png",
+          "description": "阶段 0 白化后局部 U 贡献"
+        },
+        {
+          "step": 17,
+          "file": "17_stage1_feasible_lower.png",
+          "description": "阶段 1 RGB 可行下界"
+        },
+        {
+          "step": 18,
+          "file": "18_stage1_feasible_upper.png",
+          "description": "阶段 1 RGB 可行上界"
+        },
+        {
+          "step": 19,
+          "file": "19_stage1_width.png",
+          "description": "阶段 1 RGB 平均可行宽度"
+        },
+        {
+          "step": 20,
+          "file": "20_stage1_invalid_mass.png",
+          "description": "阶段 1 RGB 平均 fibre 外概率质量"
+        },
+        {
+          "step": 21,
+          "file": "21_stage1_surprisal.png",
+          "description": "阶段 1 RGB 平均可行条件惊讶"
+        },
+        {
+          "step": 22,
+          "file": "22_stage1_raw_witness_energy.png",
+          "description": "阶段 1 白化前 Stein witness 能量"
+        },
+        {
+          "step": 23,
+          "file": "23_stage1_u_contribution.png",
+          "description": "阶段 1 白化后局部 U 贡献"
+        },
+        {
+          "step": 24,
+          "file": "24_stage2_feasible_lower.png",
+          "description": "阶段 2 RGB 可行下界"
+        },
+        {
+          "step": 25,
+          "file": "25_stage2_feasible_upper.png",
+          "description": "阶段 2 RGB 可行上界"
+        },
+        {
+          "step": 26,
+          "file": "26_stage2_width.png",
+          "description": "阶段 2 RGB 平均可行宽度"
+        },
+        {
+          "step": 27,
+          "file": "27_stage2_invalid_mass.png",
+          "description": "阶段 2 RGB 平均 fibre 外概率质量"
+        },
+        {
+          "step": 28,
+          "file": "28_stage2_surprisal.png",
+          "description": "阶段 2 RGB 平均可行条件惊讶"
+        },
+        {
+          "step": 29,
+          "file": "29_stage2_raw_witness_energy.png",
+          "description": "阶段 2 白化前 Stein witness 能量"
+        },
+        {
+          "step": 30,
+          "file": "30_stage2_u_contribution.png",
+          "description": "阶段 2 白化后局部 U 贡献"
+        },
+        {
+          "step": 31,
+          "file": "31_aligned_u_contribution.png",
+          "description": "三个预测 phase 对齐到 256 网格后的局部 U 贡献"
+        },
+        {
+          "step": 32,
+          "file": "32_stage0_u.png",
+          "description": "stage0_u"
+        },
+        {
+          "step": 33,
+          "file": "33_stage1_u.png",
+          "description": "stage1_u"
+        },
+        {
+          "step": 34,
+          "file": "34_stage2_u.png",
+          "description": "stage2_u"
+        },
+        {
+          "step": 35,
+          "file": "35_fine_scale_score.png",
+          "description": "fine_scale_score"
+        },
+        {
+          "step": 36,
+          "file": "36_fine_scale_threshold.png",
+          "description": "fine_scale_threshold"
+        },
+        {
+          "step": 37,
+          "file": "37_threshold_margin.png",
+          "description": "threshold_margin"
+        },
+        {
+          "step": 38,
+          "file": "38_decision.png",
+          "description": "Fine-Scale 真实阈值判断"
+        }
+      ]
+    }
+  }
+}
