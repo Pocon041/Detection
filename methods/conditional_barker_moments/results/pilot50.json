@@ -1,0 +1,114 @@
+{
+  "status": "exploratory_same_cohort_pilot",
+  "fit_fake_count": 0,
+  "shared_target_protocol": {
+    "genimage_tiny": {
+      "real": 50,
+      "fake": 350,
+      "fake_per_generator": 50,
+      "generators": [
+        "adm",
+        "biggan",
+        "glide",
+        "midjourney",
+        "sdv5",
+        "vqdm",
+        "wukong"
+      ]
+    },
+    "chameleon": {
+      "real": 50,
+      "fake": 50
+    }
+  },
+  "first_order": {
+    "score": "T_P8_BASE_CROSSFIT_BARKER",
+    "real_only_roles": {
+      "network_fit": 2048,
+      "calibration": 96,
+      "heldout": 64
+    },
+    "threshold_alpha_0_1": 1.3865924711792077,
+    "heldout_real_fpr": 0.078125,
+    "genimage": {
+      "auroc": 0.8912571428571427,
+      "ap": 0.9815859599284997,
+      "real_fpr": 0.02,
+      "fake_tpr": 0.2714285714285714,
+      "balanced_accuracy": 0.6257142857142857,
+      "per_generator_auroc": {
+        "adm": 0.914,
+        "biggan": 1.0,
+        "glide": 0.9904000000000001,
+        "midjourney": 0.9148000000000001,
+        "sdv5": 0.7595999999999999,
+        "vqdm": 0.898,
+        "wukong": 0.7415999999999999
+      }
+    },
+    "chameleon": {
+      "auroc": 0.6868,
+      "ap": 0.7185419525889202,
+      "real_fpr": 0.0,
+      "fake_tpr": 0.0,
+      "balanced_accuracy": 0.5
+    }
+  },
+  "second_order": {
+    "score": "T_GLOBAL_CONDITIONAL_BARKER_DISPERSION",
+    "real_only_roles": {
+      "calibration": 48,
+      "heldout": 32
+    },
+    "threshold_alpha_0_1": 170.66181712731645,
+    "heldout_real_fpr": 0.0,
+    "genimage": {
+      "auroc": 0.7942285714285715,
+      "ap": 0.9621877200196076,
+      "real_fpr": 0.04,
+      "fake_tpr": 0.2342857142857143,
+      "balanced_accuracy": 0.5971428571428571,
+      "per_generator_auroc": {
+        "adm": 0.7207999999999999,
+        "biggan": 0.9992,
+        "glide": 0.9584,
+        "midjourney": 0.8672,
+        "sdv5": 0.6372,
+        "vqdm": 0.7724000000000001,
+        "wukong": 0.6044
+      }
+    },
+    "chameleon": {
+      "auroc": 0.8684000000000001,
+      "ap": 0.854555505422063,
+      "real_fpr": 0.0,
+      "fake_tpr": 0.02,
+      "balanced_accuracy": 0.51,
+      "auroc_gain_over_first_order": 0.1816000000000001,
+      "paired_bootstrap_gain_ci95": [
+        0.09920000000000007,
+        0.26800999999999997
+      ]
+    }
+  },
+  "negative_results": {
+    "local_second_order": {
+      "genimage_auroc": 0.7709142857142858,
+      "chameleon_auroc": 0.6644
+    },
+    "position_level_joint_whitening": {
+      "genimage_auroc": 0.8774857142857142,
+      "chameleon_auroc": 0.7063999999999999
+    },
+    "upper_tail_max_order": {
+      "genimage_auroc": 0.8400285714285715,
+      "chameleon_auroc": 0.8543999999999999
+    }
+  },
+  "disclosure": [
+    "GenImage and Chameleon were repeatedly used during development.",
+    "The pilot is exploratory and is not an untouched final confirmation.",
+    "The current input protocol uses a common Lanczos resize and center crop.",
+    "JPEG and PNG provenance is not matched in this pilot."
+  ]
+}

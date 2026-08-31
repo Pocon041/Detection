@@ -1,0 +1,26 @@
+{
+  "protocol": "separate-first-second-conditional-barker-moments-pilot50",
+  "input": {
+    "size": 256,
+    "view": "shortest-side Lanczos resize followed by center crop"
+  },
+  "conditional_groups": {
+    "stages": 3,
+    "channels": 3,
+    "total": 9
+  },
+  "frame": {
+    "witness_dimension": 16,
+    "state_basis_dimension": 14,
+    "semigroup_horizons": [1, 4],
+    "response_dimension": 32
+  },
+  "spatial_protocol": {
+    "macroblock_size": 16,
+    "guard_width": 2,
+    "checkerboard_folds": 2
+  },
+  "real_only_threshold_alpha": 0.1,
+  "fusion": null,
+  "note": "The first- and second-order scores are reported separately."
+}
