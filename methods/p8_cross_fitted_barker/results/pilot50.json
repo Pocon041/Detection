@@ -1,0 +1,61 @@
+{
+  "status": "EXPLORATORY_COMPLETE",
+  "promotable": false,
+  "fit_fake_count": 0,
+  "parent_training": {
+    "real_count": 2048,
+    "per_source": {
+      "coco_train": 512,
+      "div2k_train_hr": 512,
+      "flickr2k_hr": 512,
+      "imagenet": 512
+    },
+    "trainable_parameters": 37076,
+    "weakest_tangent_power_before": 0.2484922209542537,
+    "weakest_tangent_power_after": 1.523001770958556
+  },
+  "genimage_tiny": {
+    "count": 400,
+    "real_count": 50,
+    "fake_count": 350,
+    "fake_per_generator": 50,
+    "auroc": 0.8912571428571427,
+    "ap": 0.9815859599284997,
+    "per_generator_auroc": {
+      "adm": 0.9108,
+      "biggan": 1.0,
+      "glide": 0.9868000000000001,
+      "midjourney": 0.9092,
+      "sdv5": 0.7608,
+      "vqdm": 0.9087999999999999,
+      "wukong": 0.7624000000000001
+    }
+  },
+  "chameleon": {
+    "count": 100,
+    "real_count": 50,
+    "fake_count": 50,
+    "auroc": 0.6868,
+    "ap": 0.7185419525889202
+  },
+  "query_adaptive_negative_ablation": {
+    "genimage_auroc": 0.8829142857142857,
+    "chameleon_auroc": 0.6392,
+    "decision": "rejected; do not use as the default method"
+  },
+  "expanded_status": {
+    "complete": false,
+    "network_fit_real": 2048,
+    "planned_branch_tail_real": 512,
+    "completed_branch_tail_scores": 32,
+    "planned_calibration_real": 384,
+    "planned_heldout_real": 256
+  },
+  "limitations": [
+    "GenImage-Tiny pilot has fake-PNG versus real-JPEG format confounding",
+    "canonical Lanczos preprocessing is not formation-invariant",
+    "Chameleon first-order transfer is weak",
+    "the full expanded P8 evaluation is incomplete",
+    "the real-only threshold has low fake recall"
+  ]
+}

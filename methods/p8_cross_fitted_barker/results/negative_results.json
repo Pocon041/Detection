@@ -1,0 +1,31 @@
+{
+  "query_adaptation": {
+    "genimage_adaptive_auroc": 0.8829142857142857,
+    "genimage_base_auroc": 0.8912571428571427,
+    "chameleon_adaptive_auroc": 0.6392,
+    "chameleon_base_auroc": 0.6868
+  },
+  "spatial_lag_descriptor": {
+    "genimage_auroc": 0.7659428571428571,
+    "matched_shuffle_auroc": 0.6906857142857143,
+    "interpretation": "spatial organization is real but materially weaker than the P8 base mean shift"
+  },
+  "per_image_formation_system": {
+    "quick_full_auroc": 0.8142857142857144,
+    "quick_mean_auroc": 0.8942857142857142,
+    "decision": "a shared scalar local operator dilutes the stronger image mean signal"
+  },
+  "adaptive_direction_suite": {
+    "same_path_p8_auroc": 0.9330357142857143,
+    "dense_cross_auroc": 0.9330357142857143,
+    "higher_criticism_auroc": 0.9151785714285714,
+    "berk_jones_auroc": 0.9241071428571429,
+    "interpretation": "the visible neural-frame departure is dense; P8 already approximates the maximin generalized score"
+  },
+  "analytic_1728_direction_suite": {
+    "same_path_p8_auroc": 0.9330357142857143,
+    "analytic_self_energy_auroc": 0.8928571428571428,
+    "analytic_dense_cross_auroc": 0.8794642857142857,
+    "interpretation": "adding many null-valid but alternative-irrelevant directions reduces finite-sample power"
+  }
+}

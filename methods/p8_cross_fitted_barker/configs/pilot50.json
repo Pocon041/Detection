@@ -1,0 +1,25 @@
+{
+  "method": "p8-base-cross-fitted-conditional-barker",
+  "input": {
+    "size": 256,
+    "preprocessing": "shortest-side Lanczos resize plus center crop"
+  },
+  "spatial_cross_fit": {
+    "macroblock_size": 16,
+    "guard_width": 2,
+    "fold_count": 2
+  },
+  "barker_frame": {
+    "witness_dimension": 16,
+    "horizons": [1, 4],
+    "response_dimension": 32,
+    "stage_channel_groups": 9,
+    "trainable_parameters": 37076,
+    "network_fit_real_count": 2048
+  },
+  "inference": {
+    "context_batch": 1024,
+    "real_only_threshold": 1.3865924711792077,
+    "threshold_source": "four-source calibration real; exploratory"
+  }
+}
