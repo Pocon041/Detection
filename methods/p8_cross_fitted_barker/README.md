@@ -1,4 +1,4 @@
-# P8 cross-fitted conditional Barker score
+# P8 formation-aligned conditional Barker score
 
 _A strict real-only generalized-score detector over a learned conditional Barker response frame._
 
@@ -6,11 +6,11 @@ _A strict real-only generalized-score detector over a learned conditional Barker
 
 ## 📋 What is released
 
-This directory is the clean release of the successful **P8 base** statistic. It intentionally excludes query-adaptive witness optimization from the default API because that branch reduced AUROC on both GenImage-Tiny and Chameleon.
+This directory releases the current **Formation-Tangent P8** statistic. It replaces the original 6D midpoint-PIT Fourier tangent with SReC-aligned conditional allocation-mean and detail-energy directions. It intentionally excludes query-adaptive and direct-neural-witness branches because their measured results did not improve the promoted method.
 
-P8 uses a frozen real-trained SReC conditional probability model, a 37,076-parameter Neural Barker Witness Frame trained on 2,048 real images, exact finite-state Barker dynamics, real-only group whitening, and two guarded spatial folds. No generated image is used to train the probability model, witness frame, whitening, or threshold.
+P8 uses a frozen real-trained SReC conditional probability model, a 37,076-parameter Neural Barker Witness Frame trained on 2,048 real images, exact finite-state Barker dynamics, real-only group whitening, and two guarded spatial folds. No generated image is used to train the probability model, witness frame, or whitening.
 
-The detailed derivation is in [docs/METHOD.md](docs/METHOD.md). Rejected extensions and their measured outcomes are documented in [docs/NEGATIVE_RESULTS.md](docs/NEGATIVE_RESULTS.md).
+The detailed derivation is in [docs/METHOD.md](docs/METHOD.md). The Fourier-to-formation update and full results are documented in [docs/FORMATION_TANGENT_CN.md](docs/FORMATION_TANGENT_CN.md). Rejected extensions and their measured outcomes are documented in [docs/NEGATIVE_RESULTS.md](docs/NEGATIVE_RESULTS.md).
 
 ## 🔄 Method flow
 
@@ -20,7 +20,9 @@ flowchart LR
     accDescr: A canonical image is converted into nine SReC conditional probability maps. A real-trained witness is transformed by exact Barker dynamics, whitened using real data, split into guarded folds, and accumulated as a generalized score.
 
     image["🖼️ Canonical image"] --> pmf["⚙️ Nine conditional PMFs"]
-    pmf --> witness["🧠 Real-trained witness frame"]
+    pmf --> tangent["📐 3 stages × mean/energy"]
+    pmf --> witness["🧠 14D neural witness frame"]
+    tangent -. minimax formation power .-> witness
     witness --> barker["🔄 Exact Barker responses"]
     barker --> whitening["📐 Real-only whitening"]
     whitening --> folds["🔒 Two guarded folds"]
@@ -34,7 +36,7 @@ flowchart LR
 
     class image input_style
     class witness model_style
-    class pmf,barker,whitening,folds,statistic process_style
+    class pmf,tangent,barker,whitening,folds,statistic process_style
     class output output_style
 ```
 
@@ -85,31 +87,30 @@ $$
 
 The test image therefore selects its strongest linear departure direction inside the frozen Barker frame; no fake-derived direction is supplied.
 
-## 📈 Main exploratory results
+## 📈 Full Formation-Tangent results
 
-On the fixed 400-image GenImage-Tiny pilot:
+On the completed 4,000-image GenImage-Tiny evaluation:
 
-- AUROC: `0.891257`
-- AP: `0.981586`
-- Real images: `50`
-- Fake images: `350`, with `50` from each of seven generators
+- AUROC: `0.872073`
+- AP: `0.975455`
+- Real images: `500`
+- Fake images: `3,500`, with `500` from each of seven generators
 
 Per-generator AUROC:
 
-- ADM: `0.9108`
-- BigGAN: `1.0000`
-- GLIDE: `0.9868`
-- Midjourney: `0.9092`
-- SD-v1.5: `0.7608`
-- VQDM: `0.9088`
-- Wukong: `0.7624`
+- ADM: `0.882572`
+- BigGAN: `0.997636`
+- GLIDE: `0.967152`
+- Midjourney: `0.879492`
+- SD-v1.5: `0.739840`
+- VQDM: `0.887984`
+- Wukong: `0.749832`
 
-On the frozen 50-real/50-fake Chameleon cohort:
+The weakest audited formation power increased from `4.212731` to `5.741060`; all 4,000 rows completed with maximum Stein stationarity error `6.13e-17`.
 
-- AUROC: `0.6868`
-- AP: `0.7185`
+In the controlled 16-real/7×16-fake tangent-only pilot, Fourier-6D P8 scored `0.916295` AUROC and Formation P8 scored `0.917969`; the paired bootstrap interval crossed zero. The supported claim is therefore a cleaner, formation-grounded alternative family without detected performance loss, not a statistically established tangent-only AUROC gain.
 
-The query-adaptive extension reduced GenImage AUROC to `0.8829` and Chameleon AUROC to `0.6392`; it is retained only as a negative ablation.
+Machine-readable results are in [results/formation_tangent_full.json](results/formation_tangent_full.json).
 
 ## 🚀 Minimal usage
 
@@ -117,21 +118,19 @@ The query-adaptive extension reduced GenImage AUROC to `0.8829` and Chameleon AU
 from pathlib import Path
 import torch
 
-from methods.p8_cross_fitted_barker import load_detector
+from methods.p8_cross_fitted_barker import load_formation_detector
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-detector = load_detector(
-    artifact_path=Path(r"D:\path\to\aligned_p7_v2.pt"),
+detector = load_formation_detector(
+    artifact_path=Path(r"D:\path\to\formation_frame_frozen.pt"),
     device=device,
-    threshold=1.3865924711792077,
 )
 
 result = detector.score_path(r"D:\path\to\image.png", device)
 print(result.score)
-print(detector.is_anomalous(result))
 ```
 
-The aligned artifact is not committed because it is generated from local real-image roles and contains model weights. The loader verifies its embedded protocol digest, fake-free status, real-only gate, frame configuration, and whitening shape before deployment.
+The fitted artifact is not committed because it is generated from local real-image roles and contains model weights. The loader verifies format, fake-free status, pre-freeze manifest isolation, frame configuration, and whitening shape before deployment. A threshold must be supplied only after an independent real-only calibration protocol.
 
 ## ✅ Verification
 
@@ -157,17 +156,24 @@ P8 is an exploratory real-only conditional goodness-of-fit detector, not a proof
 
 - The current GenImage-Tiny pilot mixes fake PNG and real JPEG files.
 - Canonical Lanczos preprocessing is not formation-invariant.
-- Chameleon first-order transfer is weak.
-- The full expanded P8 null/calibration/test run is incomplete.
+- Chameleon results belong to the earlier Fourier-trained P8 artifact and are not claimed for the formation update.
 - A finite 32-dimensional response frame cannot cover arbitrary conditional departures.
+- The mean/energy family does not cover all higher-order, cross-stage, cross-channel, or spatial alternatives.
 - Rejection means inconsistency with the calibrated real conditional response family, not uniquely AI generation.
 
 ## 📁 Directory layout
 
 - `detector.py`: deployable P8 base wrapper and mathematical reference function
+- `formation_detector.py`: gated loader for the frozen formation artifact
+- `formation_tangent.py`: exact mean/energy tangent, minimax training, and real-only whitening
 - `configs/pilot50.json`: frozen pilot configuration
+- `configs/formation_tangent_full.json`: completed full-run configuration
 - `results/pilot50.json`: principal exploratory results
+- `results/formation_tangent_full.json`: completed 2,048-real/500-per-generator results
 - `results/negative_results.json`: measured rejected extensions
+- `scripts/run_formation_tangent_full.py`: resumable formation-only full evaluator
+- `scripts/run_formation_tangent_full_real2048_fake500.ps1`: full-run entry point
+- `scripts/export_actual_formation_tangent_component.py`: actual-data, annotation-free figure exporter
 - `scripts/evaluate_manifest.py`: resumable manifest evaluator
 - `tests/`: focused numerical tests
 - `docs/METHOD.md`: full derivation and protocol
@@ -175,7 +181,7 @@ P8 is an exploratory real-only conditional goodness-of-fit detector, not a proof
 
 ## 🔗 Technical lineage
 
-P8 builds on SReC lossless image compression,[^1] Stein goodness-of-fit testing,[^2] finite-state Barker dynamics, and real-only conditional moment testing. Its project-specific contribution is the aligned Neural Barker Frame plus a guarded, diagonal-debiased unknown-direction image score.
+P8 builds on SReC lossless image compression,[^1] Stein goodness-of-fit testing,[^2] finite-state Barker dynamics, and real-only conditional moment testing. Its project-specific contribution is a formation-aligned local alternative tied to SReC's exact 2×2 allocation fibre, a minimax Neural Barker Frame, and a guarded diagonal-debiased image score.
 
 [^1]: Cao, S., Wu, C.-Y., and Krähenbühl, P. (2020). "Lossless Image Compression through Super-Resolution." _ICLR_. https://arxiv.org/abs/2004.02872
 

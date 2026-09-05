@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETE",
+  "method": "p8-formation-aligned-conditional-barker",
+  "fit_fake_count": 0,
+  "fake_rows_read_before_freeze": 0,
+  "training": {
+    "network_fit_real_count": 2048,
+    "audit_real_count": 512,
+    "weakest_formation_power_before": 4.212730897838488,
+    "weakest_formation_power_after": 5.74106048707306,
+    "objective_before": 2.383077572880142,
+    "objective_after": 2.798092134442073,
+    "whitening_error_before": 0.008934234763010696,
+    "whitening_error_after": 0.006435490599256473
+  },
+  "genimage_tiny": {
+    "count": 4000,
+    "real_count": 500,
+    "fake_count": 3500,
+    "fake_per_generator": 500,
+    "auroc": 0.8720725714285712,
+    "ap": 0.975455088193246,
+    "per_generator": {
+      "adm": {"auroc": 0.882572, "ap": 0.8207214530780458},
+      "biggan": {"auroc": 0.997636, "ap": 0.9975487978413876},
+      "glide": {"auroc": 0.967152, "ap": 0.9559839860917367},
+      "midjourney": {"auroc": 0.8794919999999999, "ap": 0.8118001422431188},
+      "sdv5": {"auroc": 0.73984, "ap": 0.6530835043507566},
+      "vqdm": {"auroc": 0.887984, "ap": 0.817703158990718},
+      "wukong": {"auroc": 0.749832, "ap": 0.6829998077777487}
+    }
+  },
+  "fixed_test_real_fpr_diagnostic": {
+    "warning": "thresholds use the 500 test real images and are diagnostic, not independent calibration thresholds",
+    "fpr_0.05": {"threshold": 1.4298521600266492, "accuracy": 0.453, "balanced_accuracy": 0.666, "fake_tpr": 0.382},
+    "fpr_0.10": {"threshold": 0.7773442575268891, "accuracy": 0.622, "balanced_accuracy": 0.7411428571428571, "fake_tpr": 0.5822857142857143},
+    "fpr_0.15": {"threshold": 0.580678374793553, "accuracy": 0.71625, "balanced_accuracy": 0.7735714285714286, "fake_tpr": 0.6971428571428572},
+    "fpr_0.20": {"threshold": 0.45732365057278945, "accuracy": 0.78375, "balanced_accuracy": 0.7907142857142857, "fake_tpr": 0.7814285714285715}
+  },
+  "numerical_audit": {
+    "maximum_stationarity_error": 6.1257422745431e-17,
+    "maximum_probability_normalization_error": 2.3314683517128287e-15,
+    "successful_test_rows": 4000,
+    "failed_test_rows": 0
+  },
+  "controlled_tangent_only_pilot16": {
+    "fourier_6d_auroc": 0.9162946428571429,
+    "formation_auroc": 0.91796875,
+    "delta": 0.0016741071428570953,
+    "paired_bootstrap_delta_95_interval": [-0.0279017857142857, 0.03125],
+    "interpretation": "performance tied on this small controlled cohort; the established gain is interpretability, not a statistically proven AUROC increase"
+  }
+}

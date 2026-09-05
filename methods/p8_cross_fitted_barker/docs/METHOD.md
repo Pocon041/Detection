@@ -27,7 +27,7 @@ flowchart TB
 
     subgraph establish ["🔒 Real-only establishment"]
         real_images["🖼️ Four-source real images"] --> srec_model["⚙️ Frozen SReC law"]
-        srec_model --> tangent_frame["📐 Null tangent family"]
+        srec_model --> tangent_frame["📐 Formation tangent family"]
         tangent_frame --> neural_frame["🧠 Minimax witness frame"]
         neural_frame --> real_whitening["📦 Group whitening"]
     end
@@ -61,6 +61,33 @@ c\in\{0,\ldots,8\}.
 $$
 
 Each categorical PMF is truncated and renormalized to the exact feasible integer fibre imposed by the coarser average. This prevents the test from assigning probability or Barker transitions to states that violate the known scale constraint.
+
+## 📐 Formation tangent family
+
+The original P8 pilot used three sine/cosine pairs on midpoint-PIT coordinates. The released formation update replaces that arbitrary frequency cutoff with two directions tied to each SReC allocation step.
+
+Let (u(y)) be the normalized coordinate on the exact feasible interval. The raw functions are (u) and (u^2). Conditional centring and weighted Gram--Schmidt produce (h):
+
+$$
+\mathbb E_p[h(Y)]=0,
+$$
+
+$$
+\mathbb E_p[h(Y)h(Y)^\top]=I.
+$$
+
+The first direction represents conditional allocation-mean change. The second represents conditional detail-energy change after removing its linear component. Each PMF has two directions; the three sequential SReC stages give six formation meanings per channel. Rank-zero and rank-one feasible supports retain only their valid local directions during scoring.
+
+The corresponding support-preserving local alternative is:
+
+$$
+q_{\varepsilon,a}(y\mid c)
+=
+\frac{p(y\mid c)\exp[\varepsilon a^\top h(y,c)]}
+{Z_{\varepsilon,a}(c)}.
+$$
+
+This is a distributional perturbation used to define power. It is not an image augmentation and it does not enter the construction of the witness function.
 
 ## 🔄 Barker dynamics
 
@@ -102,7 +129,7 @@ P8 evaluates one-step and four-step Barker semigroup responses. Sixteen neural w
 
 The witness network sees the full PMF, feasible support, SReC stage, and color channel, but it does not see the current observed value before generating the candidate-state witness.
 
-For a declared six-dimensional null tangent family (h), let (g_\phi) denote the Barker response. The training audit estimates:
+For the declared two-direction conditional formation family (h), let (g_\phi) denote the Barker response. The 14D state dictionary still constructs the witness functions; (h) enters only the training objective. The training audit estimates:
 
 $$
 C_\phi=\mathbb E_p[g_\phi g_\phi^\top],
@@ -122,7 +149,7 @@ $$
 
 Training increases both the log-volume and minimum eigenvalue of this matrix across COCO, DIV2K, Flickr2K, and ImageNet real sources. It does not optimize fake separation.
 
-The checked pilot parent uses 2,048 network-fit images, 512 per real source. The weakest audited tangent power increased from `0.2485` to `1.5230`.
+The completed formation run uses 2,048 network-fit images and 512 independent audit images. The weakest audited formation power increased from `4.2127` to `5.7411`. These values are not directly comparable to the old 6D minimum eigenvalue because the tangent dimensions differ.
 
 ## 📐 Group whitening
 
@@ -198,14 +225,14 @@ Thus P8 base is an omnibus generalized score inside the frozen response frame. I
 
 ## 🧪 Real-only protocol
 
-The aligned parent uses disjoint real roles:
+The completed formation experiment uses disjoint real roles:
 
 - Network fit: 2,048 images
-- Branch tail: 96 images in the completed pilot
-- Calibration: 96 images
-- Heldout real gate: 64 images
+- Training audit and group whitening: 512 images
+- GenImage test real: 500 images
+- GenImage fake evaluation: seven generators with 500 images each
 
-The model, whitening, threshold, and all numerical gates freeze before fake evaluation. The artifact loader verifies its embedded protocol digest and refuses non-gated or fake-fitted artifacts.
+The model and whitening freeze before the fake-containing test manifest is opened. The formation artifact loader refuses fake-fitted or pre-freeze-fake artifacts and validates the frame and whitening shapes.
 
 ## 📉 Why query adaptation is not promoted
 

@@ -1,0 +1,55 @@
+{
+  "method": "p8-formation-aligned-conditional-barker",
+  "input": {
+    "size": 256,
+    "preprocessing": "shortest-side Lanczos resize plus center crop"
+  },
+  "real_only_fit": {
+    "sources": [
+      "coco_train",
+      "div2k_train_hr",
+      "flickr2k_hr",
+      "imagenet"
+    ],
+    "network_fit_per_source": 512,
+    "network_fit_total": 2048,
+    "audit_per_source": 128,
+    "audit_total": 512,
+    "contexts_per_source": 4096,
+    "audit_contexts_per_source": 1024
+  },
+  "formation_tangent": {
+    "directions_per_conditional": 2,
+    "directions": [
+      "conditional allocation mean",
+      "conditional detail energy"
+    ],
+    "sequential_stages": 3,
+    "interpretation": "three SReC allocation stages times mean/energy"
+  },
+  "optimization": {
+    "epochs": 8,
+    "per_source_group_batch": 2,
+    "seed": 2026090401
+  },
+  "spatial_score": {
+    "macroblock_size": 16,
+    "guard_width": 2,
+    "fold_count": 2,
+    "context_batch": 1024
+  },
+  "test": {
+    "real_count": 500,
+    "fake_per_generator": 500,
+    "generators": [
+      "adm",
+      "biggan",
+      "glide",
+      "midjourney",
+      "sdv5",
+      "vqdm",
+      "wukong"
+    ],
+    "total": 4000
+  }
+}
